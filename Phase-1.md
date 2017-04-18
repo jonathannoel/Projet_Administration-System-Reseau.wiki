@@ -25,8 +25,10 @@ Ou bien via le Dockerfile via lequel nous copierons un dossier `mesSites/`conten
 `COPY mesSites/ /var/www/`      
 Ensuite, afin de pouvoir rediriger les requêtes de chacun des sites web sur un unique serveur, il nous faudra utiliser des Virtual Host.          
 Ceux-ci se trouvent dans le dossier `/etc/Apache2/sites-available/`.       
-Pour chacun des sites web, il faudra créer un fichier qui lui est propre.   
+Pour chacun des sites web, il faudra créer un fichier qui lui est propre. Des exemples de fichiers se trouvent dans le dossier `/docker-images/sites-available/` du repository GitHub du projet.     
 
 
 ### Serveur Dns
-Ensuite, au niveau du serveur Dns, nous avons installé une image `bind`. Bond étant très simple à utiliser.
+Ensuite, au niveau du serveur Dns, nous avons installé une image `bind`, celui-ci étant très simple à utiliser.
+Lorsque nous mettons en place un serveur Bind, il est nécessaire de configurer un fichier `db.wt11.ephec-ti.be` dans le dossier `/etc/bind/` afin de pouvoir rediriger les requêtes vers les domaines et sous-domaines de notre nom de domaine.       
+Vous pouvez trouver un exemple de fichier de configuration dns dans notre reposiroty `/docker-dns/db.wt11.ephec-ti.be`.
