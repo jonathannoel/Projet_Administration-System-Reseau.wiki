@@ -14,7 +14,7 @@ Premièrement, nous allons commencer par le serveur Web. Dans notre cas, nous ut
 Mise en place -> Que devons nous ajouter dans notre serveur Apache pour que celui-ci fasse fonctionner nos sites web ? 
 ***
 
-Premièrement, il faudra télécharger l'image Apache provenant du DockerHub. Cette image est `res/apache_php` dans notre cas.
+Premièrement, il faudra télécharger l'image Apache provenant du DockerHub. Cette image est `res/apache_php` dans notre cas.           
 Nous aurions besoin de créer les dossier contenant nos sites dans le dossier /var/www/ dans notre cas. (Il est toujours possible de mettre les sites dans /var/www/html/ mais ceci dépendra de la configuration de votre Apache. Dans notre cas le dossier est initialement /var/www/ donc nous utiliserons cela.
 Nous avons besoin de 3 sites web distincts, nous créerons donc ces trois dossiers manuellement via :       
 `mkdir /var/www/www.wt11.ephec-ti.be`     
