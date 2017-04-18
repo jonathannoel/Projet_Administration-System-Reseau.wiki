@@ -13,9 +13,9 @@ Premièrement, nous allons commencer par le serveur Web. Dans notre cas, nous ut
 ### Serveur Web
 Mise en place -> Que devons nous ajouter dans notre serveur Apache pour que celui-ci fasse fonctionner nos sites web ? 
 Premièrement, nous aurons besoin de créer les dossier contenant nos sites dans le dossier /var/www/ dans notre cas. (Il est toujours possible de mettre les sites dans /var/www/html/ mais ceci dépendra de la configuration de votre Apache. Dans notre cas le dossier est initialement /var/www/ donc nous utiliserons cela.
-Nous avons besoin de 3 sites web distincts, nous créerons donc ces trois dossiers manuellement via : 
-`mkdir /var/www/www.wt11.ephec-ti.be`
-`mkdir /var/www/b2b.wt11.ephec-ti.be`
-`mkdir /var/www/intranet.wt11.ephec-ti.be`
-Ou bien via le Dockerfile via lequel nous copierons un dossier contenant les sites web grâce à la commande 
-`COPY mesSites/ /var/www/`
+Nous avons besoin de 3 sites web distincts, nous créerons donc ces trois dossiers manuellement via :       
+`mkdir /var/www/www.wt11.ephec-ti.be`     
+`mkdir /var/www/b2b.wt11.ephec-ti.be`     
+`mkdir /var/www/intranet.wt11.ephec-ti.be`      
+Ou bien via le Dockerfile via lequel nous copierons un dossier contenant les sites web grâce à la commande       
+`COPY mesSites/ /var/www/`      
