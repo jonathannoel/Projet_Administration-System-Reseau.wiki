@@ -18,5 +18,5 @@ Nous avons besoin de 3 sites web distincts, nous créerons donc ces trois dossie
 `mkdir /var/www/b2b.wt11.ephec-ti.be`     
 `mkdir /var/www/intranet.wt11.ephec-ti.be`    
 Et vous ajouterez les contenus par la suite.           
-Ou bien via le Dockerfile via lequel nous copierons un dossier contenant les sites web grâce à la commande       
+Ou bien via le Dockerfile via lequel nous copierons un dossier `mesSites`contenant les sites web grâce à la commande       
 `COPY mesSites/ /var/www/`      
