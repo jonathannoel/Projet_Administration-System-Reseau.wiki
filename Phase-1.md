@@ -15,8 +15,10 @@ Mise en place -> Que devons nous ajouter dans notre serveur Apache pour que celu
 ***
 
 Premièrement, il faudra télécharger l'image Apache provenant du DockerHub. Cette image est `res/apache_php` dans notre cas.           
-Il nous faudra donc builder l'image grâce à notre configuration qui se trouve dans nos dossiers et ajouter les drivers nécessaires utilsés pour Php -> PDO. Afin d'avoir une vue complète du Dockerfile, consulter le fichier `/docker-images/Dockefile`                  
-Pour lancer le container, il faut utiliser `docker run --name Apache -d -p 80:80 res/apache_php`.              
+Il nous faudra donc builder l'image grâce à notre configuration qui se trouve dans nos dossiers et ajouter les drivers nécessaires utilsés pour Php -> PDO. Afin d'avoir une vue complète du Dockerfile, consulter le fichier             
+`/docker-images/Dockefile`                  
+Pour lancer le container, il faut utiliser                   
+`docker run --name Apache -d -p 80:80 res/apache_php`.              
                   
 Nous aurions besoin de créer les dossier contenant nos sites dans le dossier /var/www/ dans notre cas. (Il est toujours possible de mettre les sites dans /var/www/html/ mais ceci dépendra de la configuration de votre Apache. Dans notre cas le dossier est initialement /var/www/ donc nous utiliserons cela.
 Nous avons besoin de 3 sites web distincts, nous créerons donc ces trois dossiers manuellement via :       
@@ -24,10 +26,11 @@ Nous avons besoin de 3 sites web distincts, nous créerons donc ces trois dossie
 `mkdir /var/www/b2b.wt11.ephec-ti.be`     
 `mkdir /var/www/intranet.wt11.ephec-ti.be`    
 Et vous ajouterez les contenus par la suite.           
-Ou bien via le Dockerfile via lequel nous copierons un dossier `mesSites/`contenant les sites web grâce à la commande       
-`COPY mesSites/ /var/www/`      
+Ou bien via le Dockerfile via lequel nous copierons un dossier `mesSites/`contenant les sites web grâce à la commande           
+`COPY mesSites/ /var/www/`                  
 Ensuite, afin de pouvoir rediriger les requêtes de chacun des sites web sur un unique serveur, il nous faudra utiliser des Virtual Host.          
-Ceux-ci se trouvent dans le dossier `/etc/Apache2/sites-available/`.       
+Ceux-ci se trouvent dans le dossier                
+`/etc/Apache2/sites-available/`.        
 Pour chacun des sites web, il faudra créer un fichier qui lui est propre. Des exemples de fichiers se trouvent dans le dossier `/docker-images/sites-available/` du repository GitHub du projet.     
 
 
