@@ -10,7 +10,7 @@ Afin de mettre l'image Ubuntu à jour et :
 Afin d'installer les outils nécessaires au bon déroulement de l'installation.
 
 Ensuite, il est nécessaire de télécharger le paquet compressé nécessaire à l'installation et on le dezippe.        
-`wget http://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-10.7.0.tar.gz`
+`wget http://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-14.4.0.tar.gz`
 Par la suite, en allant dans le dossier, il est nécessaire de compiler le programme avec `./configure` et lorsque tout est compilé, nous allons utiliser les commandes dans cet ordre précis :         
 `make              
 make install               
