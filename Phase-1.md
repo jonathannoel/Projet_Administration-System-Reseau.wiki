@@ -31,13 +31,19 @@ Ou bien via le Dockerfile via lequel nous copierons un dossier `mesSites/`conten
 Ensuite, afin de pouvoir rediriger les requêtes de chacun des sites web sur un unique serveur, il nous faudra utiliser des Virtual Host.          
 Ceux-ci se trouvent dans le dossier                
 `/etc/Apache2/sites-available/`.        
-Pour chacun des sites web, il faudra créer un fichier qui lui est propre. Des exemples de fichiers se trouvent dans le dossier `/docker-images/sites-available/` du repository GitHub du projet.     
+Pour chacun des sites web, il faudra créer un fichier qui lui est propre. Des exemples de fichiers se trouvent dans le dossier `/docker-images/sites-available/` du repository GitHub du projet.   
+
+## Apporter un serveur mySql
+Afin de mettre en place la possibilité de jouer avec une base de donnée, il est nécessaire de mettre en place du Sql.       
+Pour ce faire, il faut utiliser une image sql, dans notre cas ........ .                
+.......             
+Ensuite, il faut lier cette structure Sql et le serveur web. Pour ce faire, il est nécessaire de lancer une image ...... qui permet de faire le lien entre les containers.   
 
 
 
 ### Serveur Dns
-Ensuite, au niveau du serveur Dns, nous avons installé une image `bind`, celui-ci étant très simple à utiliser.        
+Au niveau du serveur Dns, nous avons installé une image `bind`, celui-ci étant très simple à utiliser.        
 Afin de lancer le serveur, il nous faut donc lancer l'image grâce à          
 `docker run -d -p "53:53/tcp" -p "53:53/udp" --name bind sameersbn/bind`                
-Lorsque nous mettons en place un serveur Bind, il est nécessaire de configurer un fichier `db.wt11.ephec-ti.be` dans le dossier `/etc/bind/` afin de pouvoir rediriger les requêtes vers les domaines et sous-domaines de notre nom de domaine.       
-Vous pouvez trouver un exemple de fichier de configuration dns dans notre reposiroty `/docker-dns/bind/db.wt11.ephec-ti.be`.
+Lorsque nous mettons en place un serveur Bind, il est nécessaire de configurer un fichier, dans notre cas,  `db.wt11.ephec-ti.be` dans le dossier `/etc/bind/` afin de pouvoir rediriger les requêtes vers les domaines et sous-domaines de notre nom de domaine.       
+Vous pouvez trouver un exemple de fichier de configuration dns dans notre repository `/docker-dns/bind/db.wt11.ephec-ti.be`.
