@@ -6,7 +6,7 @@ Asterisk est un des moyens de mettre en place ce type de service. Il en existe p
 Donc dans notre cas, nous utilisons une image 'Ubuntu' et, sur celle-ci, nous installons tous les outils nécessaire au bon fonctionnement de la compilation du logiciel. On lance donc la commande :            
 `apt-get update && apt-get upgrade `         
 Afin de mettre l'image Ubuntu à jour et :                  
-`apt-get install build-essential libxml2-dev libncurses5-dev linux-headers-`uname -r` libsqlite3-dev libssl-dev     `      
+`apt-get install build-essential libxml2-dev libncurses5-dev libsqlite3-dev libssl-dev     `      
 Afin d'installer les outils nécessaires au bon déroulement de l'installation.
 
 Ensuite, il est nécessaire de télécharger le paquet compressé nécessaire à l'installation et on le dezippe.        
