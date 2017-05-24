@@ -9,7 +9,6 @@ La mission bonus consiste à mettre en place un système de stockage facilement 
 
 ## Solution
 Nous avons choisi d'utiliser "owncloud". Il utilise le protocole webdav, grace auquel l'intégration à l'explorateur de fichier serra aisée.
-***
 
 De plus, ownclod possède une interface graphique, ce qui va permettre aux utilisaterus de se connecter depuis n'importe quel PC, idéal en déplacement.
 
@@ -22,12 +21,25 @@ Les données des utilisateurs créés (data/config) se trouvent dans le dossier 
 L'attribut "-v" nous permet d'avoir une persistance des données en cas de crash du container/serveurs mais aussi de pouvoir sortir les données du container. Grâce à ceci, nous pouvoir faire un(e) backup/copie de ce dossier vers un serveur externe. 
 Nous pourrions utiliser "rsync" sur ce dossier afin d'optimiser la sauvegarde. 
 
+## Création d'utilisateurs:
+Dans un premier temps, nous nous connectons via l'interface web afin dé définir groupes et utilisateurs. Chaque utilisateur a son dossier racine qu'il peut gérer. Un dossier peut être partagé entre différents utilisateurs ou différents groupes. On peut aussi définir les droits d'accès (lecture/écriture) sur chaque dossier/fichier.
+
+
+
 ## Intégration à l'explorateur de fichier windows 7:
 
 Nous devons faire 2 petites manipulations permettant l'accès aux dossier distants de façon native. Tout d'abord, il faut modifier le registre:
+
 "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters\BasicAuthLevel" mettre sur 2 au lieu de 1
 Ensuite il faut activer le service web --> démarrer, service, webservice-->démarer
 
 Nous pouvons enfin mapper notre lecteur. Pour ce faire, aller dans "ordinateur", puis "connecter un lecteur réseau". Dans le champs du dossier, indiquer notre dossier distant, ici "\\79.137.39.33\remote.php\webdav" puis se connecter avec le nom d'utilisateur et mot de passe adéquat. 
+
 Chaque employé a son nom d’utilisateur et son mot de passe.
+
+## Accès en déplacement:
+Il y a 2 solutions pour un employé d'accéder à son dossier distant en déplacement:
+1. Se connecter via navigateur web. On entre "http://79.137.39.33/index.php/login" et on indique nom d'utilisateur et mot de passe
+2. Via l'application "owncloud" sur smartphone, on indique l'ip, le nom d'utilisateur et mot de passe.
+
 
