@@ -1,5 +1,5 @@
 # Mission Bonus:
-##Objectif de la mission bonus:
+## Objectif de la mission bonus:
 La mission bonus consiste à mettre en place un système de stockage facilement accessible aux employés, de sorte que:
 * chaque employé possède son propre espace de stockage
 * des groupes d'employés sont mis en place et chaque employé du groupe a accès à un dossier partagé avec les autres employés du groupe
@@ -11,6 +11,12 @@ La mission bonus consiste à mettre en place un système de stockage facilement 
 Nous avons choisi d'utiliser "owncloud". Il utilise le protocole webdav, grace auquel l'intégration à l'explorateur de fichier serra aisée.
 De plus, ownclod possède une interface graphique, ce qui va permettre aux utilisaterus de se connecter depuis n'importe quel PC, idéal en déplacement.
 
+## Déploiement:
+Nous avons utilisé l'image officielle docker de owncloud -->pull docker owncloud
+Après l'avoir pull, nous lançons la commande run suivante:
+_docker run -p 80:80 -p 443:443 -d -v/home/dam/owncloud/data:/var/www/html owncloud_ 
 
+L'attribut "-v" nous permet d'avoir une persistance des données en cas de crash du container/serveurs mais aussi de pouvoir sortir les données du container. Grâce à ceci, nous pouvoir faire un(e) backup/copie de ce dossier vers un serveur externe. 
+Nous pourrions utiliser "rsync" sur ce dossier afin d'optimiser la sauvegarde. 
 
 
