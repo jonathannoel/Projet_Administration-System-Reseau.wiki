@@ -1,24 +1,24 @@
 #Mise en place d'un serveur mail
 
-##Documentation
+## Documentation
 
 Voici une brève liste des sources qui ont permis la réalisation de notre serveur mail accompagné de la section où ils ont aidé. Il est préférable d’y jeter un coup d’œil avant de commencer.
 
-###Monde dédié (configurations):
+### Monde dédié (configurations):
 
 https://mondedie.fr/d/5750-Tuto-Installer-un-serveur-de-mail-avec-Postfix-Dovecot-et-Rainloop
 
-###Wikipédia (définitions) :
+### Wikipédia (définitions) :
 
 https://www.wikipedia.com
 
-###Github (configurations, compréhension) :
+### Github (configurations, compréhension) :
 
 https://github.com/hardware/mondedie-changelog/commits/master/mailserver.txt
 https://github.com/catatnight/docker-postfix
 https://github.com/klaemo/docker-couchdb/issues/19
 
-###Sites officiels :
+### Sites officiels :
 
 Docker : https://docs.docker.com/engine/admin/multi-service_container/
 Postfix (configuration postfix et compréhension): http://www.postfix.org/ et https://postfix.traduc.org/
@@ -28,7 +28,7 @@ Ce tutoriel aura pour objectif de vous apprendre à créer un serveur mail simpl
 Nous aurons besoins de plusieurs éléments indispensables pour le bon fonctionnement de notre serveur mail, ce qui inclut un nom de domaine, un serveur DNS fonctionnel et docker.  
 #Configuration
 
-##Le DNS
+## Le DNS
 
 Pour commencer, il est nécessaire de configurer le DNS correctement afin de pouvoir acheminer le trafic mail correctement. Pour ce faire il nous faudra :
 •	Un nom d’hôte (=surnom de l’équipement) : hostname
@@ -41,17 +41,17 @@ Une fois les modifications faites dans les fichiers adéquats, redémarrer le se
 
 Notez qu’il est possible de vérifier la propagation sur votre DNS via différents outils web gratuits comme par exemple : https://www.whatsmydns.net/
  
-##POSTFIX & Dovecot
+## POSTFIX & Dovecot
 
 
-###Introduction
+### Introduction
 Nous y voilà ! Avant de de commencer à faire quoi que ce soit, nous allons vous présenter l’outil clé de notre serveur mail, Postfix et ensuite Dovecot, qui lui va s’occuper de la bonne livraison des mails et de leur consultation via POP ou IMAP. Dans ce tutoriel, nous utiliserons IMAP.
 Postfix
 Postfix est un serveur de messagerie électronique, plus précisément un « Mail Transfert Agent », abrégé en MTA, celui-ci permet d’envoyer et de délivrer des mails. Il est également important de noter que Postfix est open-source, gratuit et qu’il a été créé par Wietse Venema et d’autres contributeurs. Merci à eux pour cet outil génial ! 
 Dovecot
 Dovecot est un serveur IMAP ou POP3, dans notre cas IMAP, pour les OS Unix et dérivées. Dovecot a été conçu avec comme but premier la sécurité.
 
-###Installation
+### Installation
 Postfix est installable très facilement sur les OS comme Ubuntu & Debian. Nous utiliserons dans notre tutoriel une image docker « catatnight/postfix » sur laquelle nous allons nous baser. Cette image utilise elle-même l’image « ubuntu :trusty », notre container tournera par conséquent sur Ubuntu (trusty). Dans cette même image :  postfix, sasl2, openkdim et supervisor sont installé mais nous allons effectuer quelques modifications à l’image pour qu’elle convienne à nos besoins (dovecot).
 
 Comme vous l’aurez déduit ci-dessus, nous allons créer un Dockerfile dans lequel nous allons utiliser l’image docker « catatnight/postfix » et allons y apporter quelques modifications afin d’automatiser des tâches, tel que l’installation de dovecot, l’ajout de configurations, etc...
@@ -113,7 +113,7 @@ Comme vous l’aurez compris nous allons utiliser l’image catatnight/postfix p
 	#hash le mot de passe
 	#RUN dovecotpw -p test -s SSHA256 
 
-####Explication des différentes lignes :
+### # Explication des différentes lignes :
 
 1.Référence à l’image docker catatnigt/postfix :latest (dernière version).
 2.Exposition des ports utilisés
@@ -128,7 +128,7 @@ Comme vous l’aurez compris nous allons utiliser l’image catatnight/postfix p
 12.(+13) Mise à jour des fichiers d’alias POSTFIX
 14.(+15) Lancement des services POSTFIX & Dovecot 
 
-####Construction de notre image
+### # Construction de notre image
 
 Placez-vous dans la directory contenant votre Dockerfile et exécutez la commande suivante.
 Docker build -t mail_server .
@@ -141,13 +141,13 @@ Port 143 : Port IMAP(Internet Message Access Protocol) non-encrypté par défaut
 (993 en sécurisé)
 Port 587 : Transmission SMTP avec chiffrement.
 
-####Vérification
+### # Vérification
 
 Mon image est-elle lancée en tant que daemon (-d) sur les ports 25,110,143,587 ? (-p)
 Docker ps  si elle s’y trouve c’est bon !
 Sinon aller regarder dans docker ps -a et tenter de découvrir via docker logs ce qu’il s’est passé.
 
-##Configuration POSTFIX
+## Configuration POSTFIX
 
 Tout d’abord, il faut savoir qu’il y’a deux fichiers de configuration pour POSTFIX : 
 •	Main.cf 	: Configuration de postfix
@@ -165,7 +165,7 @@ Une fois dans le container :
 Cd /etc/postfix
 Vous êtes désormais dans le dossier postfix où la configuration est stockée (main.cf et master.cf).
  
-###Main.cf
+### Main.cf
 
 Éditez ensuite le fichier « main.cf » : vi main.cf
 Et rajoutez les lignes manquantes dans votre main.cf, celle qui ne figurent plus dans la configuration ci-dessous sont à supprimer.
@@ -234,7 +234,7 @@ Contenu du fichier main.cf de mon github (JRDLGH).
         broken_sasl_auth_clients = yes
         smtpd_recipient_restrictions = permit_sasl_authenticated,reject_unauth_destination
 
-####Très important
+### # Très important
 
 Pour $mydestination, enlever $mydomain
 mydestination = $myhostname, $mydomain, localhost.$mydomain, , localhost
@@ -249,7 +249,7 @@ Exemple : on veut envoyer un mail à toto@gmail.com, on va utiliser le relai de 
 Je ne vais pas expliquer chacune des lignes car cela prendrait trop de temps. Il est cependant possible de trouver des informations sur la documentation officielle de postfix :
 https://postfix.traduc.org/index.php/BASIC_CONFIGURATION_README.html
 
-###Master.cf
+### Master.cf
 
 Se situe dans la même directory que main.cf (etc/postfix/).
 Qu’allons-nous faire ici ? 
@@ -274,17 +274,17 @@ Cette dernière ligne va permettre de « lier » postfix & dovecot afin que dove
 
 
 
-###Fichiers d’alias
+### Fichiers d’alias
 
 Ils existent deux fichiers d’alias, /etc/aliases et /postfix/valiases, sur postfix, une fois mis à jour ils créent une base de donnée d’alias. A chaque fichier lui correspond un .db.
 
-####/etc/aliases
+### # /etc/aliases
 
 Est utilisé pour rediriger les courriers destinés à un utilisateur mail précis vers un utilisateur système.
 Exemple : je veux rediriger les mails de postmaster vers l’utilisateur root :
     Postmaster : root
 
-####/postfix/valiases
+### # /postfix/valiases
 
 Permet de rediriger les courriers destinés à des adresses précises vers une adresse virtuelle.
 Exemple :
@@ -292,13 +292,13 @@ Exemple :
     webmaster@wt11.ephec-ti.be test@wt11.ephec-ti.be
     postmaster@wt11.ephec-ti.be test@wt11.ephec-ti.be
 
-##Configuration dovecot
+## Configuration dovecot
 
 Maintenant que postfix est mis en place, il va falloir mettre en place dovecot qui va s’occuper de la « livraison » des mails.
 
 Dovecot possède plusieurs fichiers très important, nous allons nous concentrer sur dovecot.conf.
 
-###Dovecot.conf
+### Dovecot.conf
 
       info_log_path = /var/log/dovecot-info.log #LOGS
       log_path = /var/log/dovecot.log #LOGS
@@ -367,7 +367,7 @@ Dovecot possède plusieurs fichiers très important, nous allons nous concentrer
         postmaster_address = postmaster@exemple.com
       }
 
-####Très important
+### # Très important
 
 Vérifier que les différentes parties de configuration ci-dessous se trouve dans votre dovecot.conf
   unix_listener /var/spool/postfix/private/auth {
@@ -392,7 +392,7 @@ Vérifier que les différentes parties de configuration ci-dessous se trouve dan
 
 Permet de définir qui va contenir la base de donnée user pour le login.
 
-###Création des utilisateurs mails
+### Création des utilisateurs mails
 
 Générer un mot de passe avec dovecot pour passwd (/etc/dovecot/passwd) :
 Doveadm pw -s SSHA256 -u user@wt11.ephec-ti.be
@@ -400,11 +400,11 @@ Doveadm pw -s SSHA256 -u user@wt11.ephec-ti.be
 Copier-coller le retour de cette commande et l’ajouter dans passwd :
 user@wt11.ephec-ti.be: (copier ICI) :5000 :5000 ::::user_db=maildir:/home/vmail/wt11.ephec-ti.be/user/
 
-###Stockage des mails
+### Stockage des mails
 
 /home/vmail/wt11.ephec-ti.be/user/ où « user » est forcément l’utilisateur désiré.
 
-##Finalisation
+## Finalisation
 
 Et voilà, le serveur mail basique est mis en place.
 Il vous reste à sauver vos configs et tester le tout avec des clients mails comme ThunderBird par exemple.
