@@ -1,4 +1,4 @@
-#Mise en place d'un serveur mail
+# Mise en place d'un serveur mail
 
 ## Documentation
 
@@ -23,7 +23,7 @@ https://github.com/klaemo/docker-couchdb/issues/19
 Docker : https://docs.docker.com/engine/admin/multi-service_container/
 Postfix (configuration postfix et compréhension): http://www.postfix.org/ et https://postfix.traduc.org/
 
-#Introduction
+# Introduction
 Ce tutoriel aura pour objectif de vous apprendre à créer un serveur mail simple via l’outil docker.
 Nous aurons besoins de plusieurs éléments indispensables pour le bon fonctionnement de notre serveur mail, ce qui inclut un nom de domaine, un serveur DNS fonctionnel et docker.  
 #Configuration
@@ -55,7 +55,7 @@ Dovecot est un serveur IMAP ou POP3, dans notre cas IMAP, pour les OS Unix et d�
 Postfix est installable très facilement sur les OS comme Ubuntu & Debian. Nous utiliserons dans notre tutoriel une image docker « catatnight/postfix » sur laquelle nous allons nous baser. Cette image utilise elle-même l’image « ubuntu :trusty », notre container tournera par conséquent sur Ubuntu (trusty). Dans cette même image :  postfix, sasl2, openkdim et supervisor sont installé mais nous allons effectuer quelques modifications à l’image pour qu’elle convienne à nos besoins (dovecot).
 
 Comme vous l’aurez déduit ci-dessus, nous allons créer un Dockerfile dans lequel nous allons utiliser l’image docker « catatnight/postfix » et allons y apporter quelques modifications afin d’automatiser des tâches, tel que l’installation de dovecot, l’ajout de configurations, etc...
-Le Dockerfile
+#### Le Dockerfile
 Nous reprenons le Dockerfile de l’image catatnight/postfix & allons y rajouter ce qu’on a besoin.
 Le contenu de l’image que nous utilisons ici sont disponibles sur le github de catatnight :
 https://github.com/catatnight/docker-postfix
@@ -80,7 +80,7 @@ https://github.com/catatnight/docker-postfix
     # Run
     CMD /opt/install.sh;/usr/bin/supervisord -c /etc/supervisor/supervisord.conf
  
-Construction de notre Dockerfile
+#### Construction de notre Dockerfile
 Comme vous l’aurez compris nous allons utiliser l’image catatnight/postfix pour faire notre propre image, pour ce faire nous allons créer un Dockerfile dans lequel nous allons rajouter ce que nous avons besoins, c’est-à-dire nos configs, l’exposition de certains ports, création d’utilisateurs et surtout installer Dovecot.
 
 	#**************************
@@ -113,7 +113,7 @@ Comme vous l’aurez compris nous allons utiliser l’image catatnight/postfix p
 	#hash le mot de passe
 	#RUN dovecotpw -p test -s SSHA256 
 
-### # Explication des différentes lignes :
+#### Explication des différentes lignes :
 
 1.Référence à l’image docker catatnigt/postfix :latest (dernière version).
 2.Exposition des ports utilisés
@@ -128,7 +128,7 @@ Comme vous l’aurez compris nous allons utiliser l’image catatnight/postfix p
 12.(+13) Mise à jour des fichiers d’alias POSTFIX
 14.(+15) Lancement des services POSTFIX & Dovecot 
 
-### # Construction de notre image
+#### Construction de notre image
 
 Placez-vous dans la directory contenant votre Dockerfile et exécutez la commande suivante.
 Docker build -t mail_server .
@@ -141,7 +141,7 @@ Port 143 : Port IMAP(Internet Message Access Protocol) non-encrypté par défaut
 (993 en sécurisé)
 Port 587 : Transmission SMTP avec chiffrement.
 
-### # Vérification
+#### Vérification
 
 Mon image est-elle lancée en tant que daemon (-d) sur les ports 25,110,143,587 ? (-p)
 Docker ps  si elle s’y trouve c’est bon !
@@ -155,14 +155,14 @@ Tout d’abord, il faut savoir qu’il y’a deux fichiers de configuration pour
 Et qu’il y a aussi des fichiers importants comme :
 •	/etc/aliases	: fichier contenant les alias systèmes
 •	Virtual_alias	: fichier contenant les alias virtuels
-Avant tout
+### Avant tout
 Nous allons premièrement nous intéresser à main.cf et ensuite au fichier master.cf.
 Pour ce faire nous allons avoir besoin de rentrer dans le container en cours d’exécution, vous aurez besoin de connaître son nom.
 
 Connaître nom/id du container : docker ps
 Rentrer dans le container : docker exec -it container_id/container_name bash
 Une fois dans le container :
-Cd /etc/postfix
+    Cd /etc/postfix
 Vous êtes désormais dans le dossier postfix où la configuration est stockée (main.cf et master.cf).
  
 ### Main.cf
@@ -234,10 +234,10 @@ Contenu du fichier main.cf de mon github (JRDLGH).
         broken_sasl_auth_clients = yes
         smtpd_recipient_restrictions = permit_sasl_authenticated,reject_unauth_destination
 
-### # Très important
+#### Très important
 
 Pour $mydestination, enlever $mydomain
-mydestination = $myhostname, $mydomain, localhost.$mydomain, , localhost
+    mydestination = $myhostname, $mydomain, localhost.$mydomain, , localhost
 
 Ajoutez cette ligne :
     local_recipient_maps =
@@ -252,7 +252,7 @@ https://postfix.traduc.org/index.php/BASIC_CONFIGURATION_README.html
 ### Master.cf
 
 Se situe dans la même directory que main.cf (etc/postfix/).
-Qu’allons-nous faire ici ? 
+#### Qu’allons-nous faire ici ? 
 Nous allons activer le daemon smtpd (SMTP DAEMON) et lui attribuer quelques paramètres de bases afin qu’il soit assez sécurisé et fonctionnel.
 
 Décommentez les lignes suivantes :
@@ -278,13 +278,13 @@ Cette dernière ligne va permettre de « lier » postfix & dovecot afin que dove
 
 Ils existent deux fichiers d’alias, /etc/aliases et /postfix/valiases, sur postfix, une fois mis à jour ils créent une base de donnée d’alias. A chaque fichier lui correspond un .db.
 
-### # /etc/aliases
+#### /etc/aliases
 
 Est utilisé pour rediriger les courriers destinés à un utilisateur mail précis vers un utilisateur système.
 Exemple : je veux rediriger les mails de postmaster vers l’utilisateur root :
     Postmaster : root
 
-### # /postfix/valiases
+#### /postfix/valiases
 
 Permet de rediriger les courriers destinés à des adresses précises vers une adresse virtuelle.
 Exemple :
@@ -367,7 +367,7 @@ Dovecot possède plusieurs fichiers très important, nous allons nous concentrer
         postmaster_address = postmaster@exemple.com
       }
 
-### # Très important
+#### Très important
 
 Vérifier que les différentes parties de configuration ci-dessous se trouve dans votre dovecot.conf
   unix_listener /var/spool/postfix/private/auth {
