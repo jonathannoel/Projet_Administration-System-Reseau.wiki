@@ -9,6 +9,8 @@ La mission bonus consiste à mettre en place un système de stockage facilement 
 
 ## Solution
 Nous avons choisi d'utiliser "owncloud". Il utilise le protocole webdav, grace auquel l'intégration à l'explorateur de fichier serra aisée.
+***
+
 De plus, ownclod possède une interface graphique, ce qui va permettre aux utilisaterus de se connecter depuis n'importe quel PC, idéal en déplacement.
 
 ## Déploiement:
@@ -21,5 +23,7 @@ L'attribut "-v" nous permet d'avoir une persistance des données en cas de crash
 Nous pourrions utiliser "rsync" sur ce dossier afin d'optimiser la sauvegarde. 
 
 ## Intégration à l'explorateur de fichier windows 7:
+***
+
 Nous devons faire 2 petites manipulations permettant l'accès aux dossier distants de façon native. Tout d'abord, il faut modifier 
 
