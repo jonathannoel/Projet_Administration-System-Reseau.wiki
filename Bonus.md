@@ -18,7 +18,9 @@ Après l'avoir pull, nous lançons la commande run suivante:
 _docker run -p 80:80 -p 443:443 -d -v/home/dam/owncloud/data:/var/www/html owncloud_ 
 
 Les données des utilisateurs créés (data/config) se trouvent dans le dossier /var/www/html. Nous avons donc fait en sorte d'avoir une persistance de ces données en cas de crash système. En effet, si le container est arrêté, les données sont effacées.
+
 L'attribut "-v" nous permet d'avoir une persistance des données en cas de crash du container/serveurs mais aussi de pouvoir sortir les données du container. Grâce à ceci, nous pouvoir faire un(e) backup/copie de ce dossier vers un serveur externe. 
+
 Nous pourrions utiliser "rsync" sur ce dossier afin d'optimiser la sauvegarde. 
 
 ## Création d'utilisateurs:
@@ -49,5 +51,7 @@ Après avoir tenté de sauvegarder le dossier de config () avec run -v, le conta
 
 ### Bibliographie:
 [https://www.it-connect.fr/connexion-en-webdav-a-owncloud-sous-windows/](https://www.it-connect.fr/connexion-en-webdav-a-owncloud-sous-windows/)
+
 [https://www.extrem-network.com/2015/12/19/owncloud-modifier-lemplacement-repertoire-data/](https://www.extrem-network.com/2015/12/19/owncloud-modifier-lemplacement-repertoire-data/)
+
 [https://www.it-connect.fr/securiser-owncloud-par-httpsssl/](https://www.it-connect.fr/securiser-owncloud-par-httpsssl/)
