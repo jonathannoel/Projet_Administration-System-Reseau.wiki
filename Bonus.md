@@ -15,7 +15,8 @@ De plus, ownclod possède une interface graphique, ce qui va permettre aux utili
 ## Déploiement:
 Nous avons utilisé l'image officielle docker de owncloud -->pull docker owncloud
 Après l'avoir pull, nous lançons la commande run suivante:
-_docker run -p 80:80 -p 443:443 -d -v/home/dam/owncloud/data:/var/www/html owncloud_ 
+
+    docker run -p 80:80 -p 443:443 -d -v/home/dam/owncloud/data:/var/www/html owncloud 
 
 Les données des utilisateurs créés (data/config) se trouvent dans le dossier /var/www/html. Nous avons donc fait en sorte d'avoir une persistance de ces données en cas de crash système. En effet, si le container est arrêté, les données sont effacées.
 
@@ -32,7 +33,9 @@ Dans un premier temps, nous nous connectons via l'interface web afin dé défini
 
 Nous devons faire 2 petites manipulations permettant l'accès aux dossier distants de façon native. Tout d'abord, il faut modifier le registre:
 
-"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters\BasicAuthLevel" mettre sur 2 au lieu de 1
+    "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters\BasicAuthLevel" 
+
+Mettre sur 2 au lieu de 1.
 Ensuite il faut activer le service web --> démarrer, service, webservice-->démarer
 
 Nous pouvons enfin mapper notre lecteur. Pour ce faire, aller dans "ordinateur", puis "connecter un lecteur réseau". Dans le champs du dossier, indiquer notre dossier distant, ici "\\79.137.39.33\remote.php\webdav" puis se connecter avec le nom d'utilisateur et mot de passe adéquat. 
