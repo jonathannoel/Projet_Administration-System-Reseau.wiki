@@ -1,0 +1,1 @@
+La mission bonus consiste à mettre en place un systèe de stockage facilement accessible aux employés.
