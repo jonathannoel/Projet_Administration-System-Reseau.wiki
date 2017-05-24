@@ -16,7 +16,10 @@ Nous avons utilisé l'image officielle docker de owncloud -->pull docker ownclou
 Après l'avoir pull, nous lançons la commande run suivante:
 _docker run -p 80:80 -p 443:443 -d -v/home/dam/owncloud/data:/var/www/html owncloud_ 
 
+Les données des utilisateurs créés (data/config) se trouvent dans le dossier /var/www/html. Nous avons donc fait en sorte d'avoir une persistance de ces données en cas de crash système. En effet, si le container est arrêté, les données sont effacées.
 L'attribut "-v" nous permet d'avoir une persistance des données en cas de crash du container/serveurs mais aussi de pouvoir sortir les données du container. Grâce à ceci, nous pouvoir faire un(e) backup/copie de ce dossier vers un serveur externe. 
 Nous pourrions utiliser "rsync" sur ce dossier afin d'optimiser la sauvegarde. 
 
+## Intégration à l'explorateur de fichier windows 7:
+Nous devons faire 2 petites manipulations permettant l'accès aux dossier distants de façon native. Tout d'abord, il faut modifier 
 
