@@ -42,4 +42,12 @@ Il y a 2 solutions pour un employé d'accéder à son dossier distant en déplac
 1. Se connecter via navigateur web. On entre "http://79.137.39.33/index.php/login" et on indique nom d'utilisateur et mot de passe
 2. Via l'application "owncloud" sur smartphone, on indique l'ip, le nom d'utilisateur et mot de passe.
 
+## Améliorations:
+Nous voulions intégrer HTTPS dans owncloud pour une meilleure sécurité mais impossible pour le moment. Le problème se situe au moment de redémarrer Apache2 dans le container, celui-ci relance le container et efface la configuration.
 
+Après avoir tenté de sauvegarder le dossier de config () avec run -v, le container refuse de démarrer... Nous continuons de chercher une solution à ce problème.
+
+### Bibliographie:
+[https://www.it-connect.fr/connexion-en-webdav-a-owncloud-sous-windows/](https://www.it-connect.fr/connexion-en-webdav-a-owncloud-sous-windows/)
+[https://www.extrem-network.com/2015/12/19/owncloud-modifier-lemplacement-repertoire-data/](https://www.extrem-network.com/2015/12/19/owncloud-modifier-lemplacement-repertoire-data/)
+[https://www.it-connect.fr/securiser-owncloud-par-httpsssl/](https://www.it-connect.fr/securiser-owncloud-par-httpsssl/)
