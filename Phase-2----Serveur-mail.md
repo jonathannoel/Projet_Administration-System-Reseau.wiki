@@ -12,7 +12,7 @@ https://mondedie.fr/d/5750-Tuto-Installer-un-serveur-de-mail-avec-Postfix-Doveco
 
 https://www.wikipedia.com
 
-### Github (configurations, compréhension) :
+### Github (configurations, compréhension) :+1: 
 
 https://github.com/hardware/mondedie-changelog/commits/master/mailserver.txt
 
@@ -158,7 +158,7 @@ Placez-vous dans la directory contenant votre Dockerfile et exécutez la command
    Docker run -p 25 :25 (-p 110 :110 )-p 143 :143 -p 587 :587 -d –name mailserver mail_server
 
 ##### Utilisation des ports
-**Port 25 **(sans chiffrement): utilisé pour le protocole SMTP (Simple Mail Transfert Protocol), qui est un protocole communication utilisé.
+**Port 25**(sans chiffrement): utilisé pour le protocole SMTP (Simple Mail Transfert Protocol), qui est un protocole communication utilisé.
 
 **Port 110**(Non-utilisé) : POP(Post Office Protocol), nous utilisons IMAP. POP, à l’inverse d’IMAP, est un protocole qui permet de récupérer les mails et de les stocker localement.
 
@@ -193,7 +193,7 @@ Pour ce faire nous allons avoir besoin de rentrer dans le container en cours d�
 
 Connaître nom/id du container: 
 
-   docker ps
+    docker ps
 
 Rentrer dans le container : 
    
@@ -305,7 +305,8 @@ Se situe dans la même directory que main.cf (etc/postfix/).
 Nous allons activer le daemon smtpd (SMTP DAEMON) et lui attribuer quelques paramètres de bases afin qu’il soit assez sécurisé et fonctionnel.
 
 Décommentez les lignes suivantes :
-    submission inet  n       -       n       -       -       smtpd
+
+       submission inet  n       -       n       -       -       smtpd
        -o syslog_name=postfix/submission
        -o smtpd_tls_security_level=encrypt
        -o smtpd_sasl_auth_enable=yes
