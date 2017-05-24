@@ -47,7 +47,7 @@ Il y a 2 solutions pour un employé d'accéder à son dossier distant en déplac
 ## Améliorations:
 Nous voulions intégrer HTTPS dans owncloud pour une meilleure sécurité mais impossible pour le moment. Le problème se situe au moment de redémarrer Apache2 dans le container, celui-ci relance le container et efface la configuration.
 
-Après avoir tenté de sauvegarder le dossier de config () avec run -v, le container refuse de démarrer... Nous continuons de chercher une solution à ce problème.
+Après avoir tenté de sauvegarder le dossier de config (/etc/apache2/sites-available) avec run -v, le container refuse de démarrer... Nous continuons de chercher une solution à ce problème.
 
 ### Bibliographie:
 [https://www.it-connect.fr/connexion-en-webdav-a-owncloud-sous-windows/](https://www.it-connect.fr/connexion-en-webdav-a-owncloud-sous-windows/)
