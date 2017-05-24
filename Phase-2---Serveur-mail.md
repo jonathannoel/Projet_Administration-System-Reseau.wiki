@@ -42,8 +42,8 @@ Pour commencer, il est nécessaire de configurer le DNS correctement afin de pou
 *	Un nom d’hôte (=surnom de l’équipement) : hostname
 *	Le FQDN (Fully Qualified Domain Name) : wt11.ephec-ti.be
 *	L’enregistrement MX (exemple):
-**	Mail	10	79.137.39.9
-**	MX : mail.wt11.ephec-ti.be
+    *	Mail	10	79.137.39.9
+    *	MX : mail.wt11.ephec-ti.be
 
 Une fois les modifications faites dans les fichiers adéquats, redémarrer le serveur DNS afin qu’il prenne en compte les changements, ceux-ci peuvent prendre jusqu’à 24h donc ne soyez pas trop pressé. 
 
