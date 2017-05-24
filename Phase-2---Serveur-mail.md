@@ -15,13 +15,20 @@ https://www.wikipedia.com
 ### Github (configurations, compréhension) :
 
 https://github.com/hardware/mondedie-changelog/commits/master/mailserver.txt
+
 https://github.com/catatnight/docker-postfix
+
 https://github.com/klaemo/docker-couchdb/issues/19
 
 ### Sites officiels :
 
-Docker : https://docs.docker.com/engine/admin/multi-service_container/
-Postfix (configuration postfix et compréhension): http://www.postfix.org/ et https://postfix.traduc.org/
+Docker : 
+
+https://docs.docker.com/engine/admin/multi-service_container/
+
+Postfix (configuration postfix et compréhension): 
+
+http://www.postfix.org/ et https://postfix.traduc.org/
 
 # Introduction
 Ce tutoriel aura pour objectif de vous apprendre à créer un serveur mail simple via l’outil docker.
@@ -68,6 +75,7 @@ Comme vous l’aurez déduit ci-dessus, nous allons créer un Dockerfile dans le
 #### Le Dockerfile
 Nous reprenons le Dockerfile de l’image catatnight/postfix & allons y rajouter ce qu’on a besoin.
 Le contenu de l’image que nous utilisons ici sont disponibles sur le github de catatnight :
+
 https://github.com/catatnight/docker-postfix
 
     Dockerfile original de l’image catatnight/postfix.
@@ -125,39 +133,44 @@ Comme vous l’aurez compris nous allons utiliser l’image catatnight/postfix p
 
 #### Explication des différentes lignes :
 
-1 Référence à l’image docker catatnigt/postfix :latest (dernière version).
-1 Exposition des ports utilisés
-1 (& 4) Création d’un user système « vmail » s’occupant de la gestion des mails.
-1 Ajout de notre nom de domaine dans le fichier mailname.
-1.Ajout de l’utilisateur « vmail » dans le fichier d’alias POSTFIX
-1.Copie des configurations dans le container.
-1.Mettre à jour les composants et installation de dovecot.
-1.Copie des configurations dovecot
-1.Création des logs dovecot.
-1.Allocation de droits au fichier de configuration dovecot.
-1.(+13) Mise à jour des fichiers d’alias POSTFIX
-1.(+15) Lancement des services POSTFIX & Dovecot 
+1. Référence à l’image docker catatnigt/postfix :latest (dernière version).
+1. Exposition des ports utilisés
+1. (& 4) Création d’un user système « vmail » s’occupant de la gestion des mails.
+1. Ajout de notre nom de domaine dans le fichier mailname.
+1. Ajout de l’utilisateur « vmail » dans le fichier d’alias POSTFIX
+1. Copie des configurations dans le container.
+1. Mettre à jour les composants et installation de dovecot.
+1. Copie des configurations dovecot
+1. Création des logs dovecot.
+1. Allocation de droits au fichier de configuration dovecot.
+1. (+13) Mise à jour des fichiers d’alias POSTFIX
+1. (+15) Lancement des services POSTFIX & Dovecot 
 
 #### Construction de notre image
 
 Placez-vous dans la directory contenant votre Dockerfile et exécutez la commande suivante.
+   
    Docker build -t mail_server .
+
+
 #### Lancement de notre image
-Docker run -p 25 :25 (-p 110 :110 )-p 143 :143 -p 587 :587 -d –name mailserver mail_server
+
+   Docker run -p 25 :25 (-p 110 :110 )-p 143 :143 -p 587 :587 -d –name mailserver mail_server
 
 ##### Utilisation des ports
-Port 25 (sans chiffrement): utilisé pour le protocole SMTP (Simple Mail Transfert Protocol), qui est un protocole communication utilisé.
+**Port 25 **(sans chiffrement): utilisé pour le protocole SMTP (Simple Mail Transfert Protocol), qui est un protocole communication utilisé.
 
-Port 110(Non-utilisé) : POP(Post Office Protocol), nous utilisons IMAP. POP, à l’inverse d’IMAP, est un protocole qui permet de récupérer les mails et de les stocker localement.
+**Port 110**(Non-utilisé) : POP(Post Office Protocol), nous utilisons IMAP. POP, à l’inverse d’IMAP, est un protocole qui permet de récupérer les mails et de les stocker localement.
 
-Port 143 : Port IMAP(Internet Message Access Protocol) non-encrypté par défaut. IMAP est un protocole qui permet d’accéder à ses mails directement sur le serveur de messagerie.
+**Port 143** : Port IMAP(Internet Message Access Protocol) non-encrypté par défaut. IMAP est un protocole qui permet d’accéder à ses mails directement sur le serveur de messagerie.
 (993 en sécurisé)
 
-Port 587 : Transmission SMTP avec chiffrement.
+**Port 587** : Transmission SMTP avec chiffrement.
 
 #### Vérification
 
 Mon image est-elle lancée en tant que daemon (-d) sur les ports x ? (-p)
+
 Exécuter Docker ps, si elle s’y trouve c’est bon (penser à vérifier les ports également) !
 Sinon aller regarder dans docker ps -a et tenter de découvrir via docker logs ce qu’il s’est passé.
 
@@ -172,21 +185,32 @@ Et qu’il y a aussi des fichiers importants comme :
 
 *	/etc/aliases	: fichier contenant les alias systèmes
 *	Virtual_alias	: fichier contenant les alias virtuels
+
 ### Avant tout
 
 Nous allons premièrement nous intéresser à main.cf et ensuite au fichier master.cf.
 Pour ce faire nous allons avoir besoin de rentrer dans le container en cours d’exécution, vous aurez besoin de connaître son nom.
 
-Connaître nom/id du container : docker ps
+Connaître nom/id du container: 
 
-Rentrer dans le container : docker exec -it container_id/container_name bash
+   docker ps
+
+Rentrer dans le container : 
+   
+    docker exec -it container_id/container_name bash
+
 Une fois dans le container :
+
     Cd /etc/postfix
+
 Vous êtes désormais dans le dossier postfix où la configuration est stockée (main.cf et master.cf).
  
 ### Main.cf
 
-Éditez ensuite le fichier « main.cf » : vi main.cf
+Éditez ensuite le fichier « main.cf » : 
+
+    vi main.cf
+
 Et rajoutez les lignes manquantes dans votre main.cf, celle qui ne figurent plus dans la configuration ci-dessous sont à supprimer.
 Contenu du fichier main.cf de mon github (JRDLGH).
 
@@ -297,8 +321,6 @@ Ajoutez à la fin de master.cf la ligne suivante(VITALE) :
 
 Cette dernière ligne va permettre de « lier » postfix & dovecot afin que dovecot puisse faire son travail de « livraison » et c’est l’utilisateur système vmail qui va s’en occuper.
 
-
-
 ### Fichiers d’alias
 
 Ils existent deux fichiers d’alias, /etc/aliases et /postfix/valiases, sur postfix, une fois mis à jour ils créent une base de donnée d’alias. A chaque fichier lui correspond un .db.
@@ -307,6 +329,7 @@ Ils existent deux fichiers d’alias, /etc/aliases et /postfix/valiases, sur pos
 
 Est utilisé pour rediriger les courriers destinés à un utilisateur mail précis vers un utilisateur système.
 Exemple : je veux rediriger les mails de postmaster vers l’utilisateur root :
+    
     Postmaster : root
 
 #### /postfix/valiases
@@ -432,7 +455,7 @@ Copier-coller le retour de cette commande et l’ajouter dans passwd :
 
 ### Stockage des mails
 
-/home/vmail/wt11.ephec-ti.be/user/ où « user » est forcément l’utilisateur désiré.
+/home/vmail/wt11.ephec-ti.be/user/ où « user » est l’utilisateur désiré.
 
 ## Finalisation
 
