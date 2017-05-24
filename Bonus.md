@@ -23,7 +23,11 @@ L'attribut "-v" nous permet d'avoir une persistance des données en cas de crash
 Nous pourrions utiliser "rsync" sur ce dossier afin d'optimiser la sauvegarde. 
 
 ## Intégration à l'explorateur de fichier windows 7:
-***
 
-Nous devons faire 2 petites manipulations permettant l'accès aux dossier distants de façon native. Tout d'abord, il faut modifier 
+Nous devons faire 2 petites manipulations permettant l'accès aux dossier distants de façon native. Tout d'abord, il faut modifier le registre:
+"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters\BasicAuthLevel" mettre sur 2 au lieu de 1
+Ensuite il faut activer le service web --> démarrer, service, webservice-->démarer
+
+Nous pouvons enfin mapper notre lecteur. Pour ce faire, aller dans "ordinateur", puis "connecter un lecteur réseau". Dans le champs du dossier, indiquer notre dossier distant, ici "\\79.137.39.33\remote.php\webdav" puis se connecter avec le nom d'utilisateur et mot de passe adéquat. 
+Chaque employé a son nom d’utilisateur et son mot de passe.
 
