@@ -15,5 +15,12 @@ Par la suite, en allant dans le dossier, il est nécessaire de compiler le progr
 `make`               
 `make install`               
 `make samples`            
-`make config`                
+`make config`                 
+
+Par la suite, il faut mettre en place les configurations nécessaires au bon fonctionnement de notre réseaux VoIp.             
+La première chose à mettre en place est un plan de numérotation.     
+Dans notre cas, nous avons choisi de répartir les différentes fonctions de l'entreprise comme cela :          
+De plus, nous avons fusionner avec l'entreprise du Groupe 14, c'est pour cela que nous nous sommes mis d'accord.          
+                
+
 
