@@ -20,7 +20,15 @@ Par la suite, en allant dans le dossier, il est nécessaire de compiler le progr
 Par la suite, il faut mettre en place les configurations nécessaires au bon fonctionnement de notre réseaux VoIp.             
 La première chose à mettre en place est un plan de numérotation.     
 Dans notre cas, nous avons choisi de répartir les différentes fonctions de l'entreprise comme cela :          
-De plus, nous avons fusionner avec l'entreprise du Groupe 14, c'est pour cela que nous nous sommes mis d'accord.          
+De plus, nous avons fusionner avec l'entreprise du Groupe 14, c'est pour cela que nous nous sommes mis d'accord.       
+(La numérotation du groupe 14 sera Les 500 premiers numéros de chaque fonction.)               
                 
-
+15XX - Secrétaire           
+25XX - Ouvriers            
+35XX - Comptabilité          
+45XX - Commerciaux             
+55XX - Direction               
+                
+Afin de mettre en place cette numérotation, il faut aller configurer le fichier `/etc/asterisk/users.conf `afin d'encoder les personnes. Afin d'avoir un exemple, vous pouvez aller jeter un coup d'œil sur le fichier `user.conf `dans le dossier `docker-voip` du Github. Une chose importante est qu'il faut assigner un contexte à chaque personne.           
+Ce contexte sera configurer dans le fichier `/etc/asterisk/extensions.conf `. Ce contexte permettra de router les appels concernant ces contextes. C'est, par exemple, dans ce fichier que nous interdisons les ouvriers à appeler la direction et donc de rediriger l'appel vers la secrétaire. Il y a de même un exemple dans le dossier Github.                         
 
