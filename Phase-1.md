@@ -31,7 +31,7 @@ Ou bien via le Dockerfile via lequel nous copierons un dossier `mesSites/`conten
 Ensuite, afin de pouvoir rediriger les requêtes de chacun des sites web sur un unique serveur, il nous faudra utiliser des Virtual Host.          
 Ceux-ci se trouvent dans le dossier                
 `/etc/Apache2/sites-available/`.        
-Pour chacun des sites web, il faudra créer un fichier qui lui est propre. Des exemples de fichiers se trouvent dans le dossier `/docker-images/sites-available/` du repository GitHub du projet.   
+Pour chacun des sites web, il faudra créer un fichier qui lui est propre. Des exemples de fichiers se trouvent dans le dossier [sites-available](https://github.com/jonathannoel/Projet_Administration-System-Reseau/tree/master/docker-images/sites-available) du repository GitHub du projet.   
 
 ## Apporter un serveur mySql
 Afin de mettre en place la possibilité de jouer avec une base de donnée, il est nécessaire de mettre en place du Sql.       
