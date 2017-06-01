@@ -1,3 +1,9 @@
-### [Config & backups](https://github.com/JRDLGH/admin-reseau)
+#### 00 - [Cahier des charges](https://github.com/jonathannoel/Projet_Administration-System-Reseau/wiki/Cahier-des-charges)
 
-### [Mail complet](https://github.com/jonathannoel/Projet_Administration-System-Reseau/tree/master/mail)
+#### Phase 1 - [DNS & Webserver](https://github.com/jonathannoel/Projet_Administration-System-Reseau/wiki/Phase-1)
+
+#### Phase 1 - [Mail](https://github.com/jonathannoel/Projet_Administration-System-Reseau/wiki/Phase-2----Serveur-mail)
+
+#### Phase 3 - [VoIP](https://github.com/jonathannoel/Projet_Administration-System-Reseau/wiki/Phase-3)
+
+#### Phase 4 - [Partage de fichiers](https://github.com/jonathannoel/Projet_Administration-System-Reseau/wiki/Bonus)
