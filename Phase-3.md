@@ -30,5 +30,5 @@ De plus, nous avons fusionner avec l'entreprise du Groupe 14, c'est pour cela qu
 55XX - Direction               
                 
 Afin de mettre en place cette numérotation, il faut aller configurer le fichier `/etc/asterisk/users.conf `afin d'encoder les personnes. Afin d'avoir un exemple, vous pouvez aller jeter un coup d'œil sur le fichier `user.conf `dans le dossier `docker-voip` du Github. Une chose importante est qu'il faut assigner un contexte à chaque personne.           
-Ce contexte sera configurer dans le fichier `/etc/asterisk/extensions.conf `. Ce contexte permettra de router les appels concernant ces contextes. C'est, par exemple, dans ce fichier que nous interdisons les ouvriers à appeler la direction et donc de rediriger l'appel vers la secrétaire. Il y a de même un exemple dans le dossier Github.                         
+Ce contexte sera configurer dans le fichier `/etc/asterisk/extensions.conf `. Ce contexte permettra de router les appels concernant ces contextes. C'est, par exemple, dans ce fichier que nous interdisons les ouvriers à appeler la direction et donc de rediriger l'appel vers la secrétaire. Il y a de même un [exemple](https://github.com/jonathannoel/Projet_Administration-System-Reseau/blob/master/docker-voip/docker-voip/extensions.conf) dans le dossier Github.                         
 
