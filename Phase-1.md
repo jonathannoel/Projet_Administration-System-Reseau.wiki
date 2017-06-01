@@ -46,4 +46,4 @@ Au niveau du serveur Dns, nous avons installé une image `bind`, celui-ci étant
 Afin de lancer le serveur, il nous faut donc lancer l'image grâce à          
 `docker run -d -p "53:53/tcp" -p "53:53/udp" --name bind sameersbn/bind`                
 Lorsque nous mettons en place un serveur Bind, il est nécessaire de configurer un fichier, dans notre cas,  `db.wt11.ephec-ti.be` dans le dossier `/etc/bind/` afin de pouvoir rediriger les requêtes vers les domaines et sous-domaines de notre nom de domaine.       
-Vous pouvez trouver un exemple de fichier de configuration dns dans notre repository `/docker-dns/bind/db.wt11.ephec-ti.be`.
+Vous pouvez trouver un exemple de fichier de configuration dns dans notre repository [db.wt11.ephec-ti.be](https://github.com/jonathannoel/Projet_Administration-System-Reseau/blob/master/docker-dns/bind/db.wt11.ephec-ti.be)
